@@ -1,42 +1,69 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "tailwindcss";
+
+
+
+@theme {
+  /* 🎨 กำหนดสีหลัก */
+  --color-background: #0a0a0a;
+  --color-surface: #1a1a1a;
+  --color-primary: #7c3aed;
+  --color-secondary: #db2777;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+    --color-primary-teal: #2dd4bf;  /* สีเขียวอมฟ้าสดใส */
+  --color-light-gray: #f3f4f6;    /* สีพื้นหลังหลัก */
+  --color-dark-text: #1f2937;     /* สีตัวอักษรหลัก */
+  --color-subtle-text: #6b7280;   /* สีตัวอักษรรอง */
+  --color-border-soft: #e5e7eb;   /* สีเส้นขอบ */
+
+  /* 🔲 กำหนด border-radius */
+  --radius-xl: 1rem;   /* 16px */
+  --radius-2xl: 1.5rem; /* 24px */
+
+  /* ✍️ กำหนด font family */
+  --font-sans: var(--font-inter), sans-serif;
+
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+
+  /*body */
+  --color-background: #ffffff;
+  --color-foreground: #111111;
+  --color-border: #e5e7eb;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+
+.dark {
+  --color-background: #000000;
+  --color-surface: #111111;
+  --color-primary: #8b5cf6;
+  --color-secondary: #f472b6;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #d4d4d8;
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+
 
 * {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  border-color: var(--color-border);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
